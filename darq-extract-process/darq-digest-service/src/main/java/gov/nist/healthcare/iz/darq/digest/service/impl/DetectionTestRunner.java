@@ -118,6 +118,7 @@ public class DetectionTestRunner {
 		detectionEngineConfiguration.setTemporaryDirectory(temporaryDirectory.toAbsolutePath().toString());
 		detectionEngineConfiguration.setConfigurationPayload(configuration);
 		detectionEngineConfiguration.addActiveProvider(AvailableDetectionEngines.DP_ID_MQE);
+
 		if(configuration.isActivatePatientMatching()) {
 			detectionEngineConfiguration.addActiveProvider(AvailableDetectionEngines.DP_ID_PM);
 		}

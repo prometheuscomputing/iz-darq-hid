@@ -15,6 +15,9 @@ import org.immregistries.mqe.validator.engine.RulePairBuilder;
 import org.immregistries.mqe.validator.engine.ValidationRule;
 import org.immregistries.mqe.validator.engine.ValidationRuleResult;
 import org.immregistries.mqe.validator.engine.rules.ValidationRuleEntityLists;
+import org.immregistries.mqe.validator.engine.rules.patient.VaccineEvaluation;
+import org.immregistries.mqe.validator.engine.rules.patient.VaccineEvaluationLonestar;
+import org.immregistries.mqe.validator.engine.rules.patient.VaccineEvaluationStepIntoCDSi;
 import org.immregistries.mqe.vxu.MqeMessageReceived;
 import org.immregistries.mqe.vxu.MqeVaccination;
 import org.immregistries.mqe.vxu.TargetType;
@@ -45,6 +48,7 @@ public class MQEDetectionProvider implements DetectionProvider {
 		}
 	}
 
+
 	@Override
 	public void configure(DetectionEngineConfiguration configuration, List<DetectionProvider> before) {
 		logger.info("Configuring MQE Detection Provider");
@@ -58,9 +62,16 @@ public class MQEDetectionProvider implements DetectionProvider {
 				configuredMqeCodes.add(mqeCode);
 			}
 		});
-		MessageValidator.INSTANCE.configure(configuredMqeCodes);
+		MessageValidator validator = MessageValidator.INSTANCE; // or however you get it                                                        │
+
+		validator.configure(configuredMqeCodes);
+		validator.useVaccineEvaluation(VaccineEvaluationLonestar.class);
 		logger.info("MQE Validator Configured");
 		Set<ValidationRule> rules = RulePairBuilder.INSTANCE.getActiveValidationRules().getRules();
+		if (configuration.getConfigurationPayload().getUseLonestarForecaster()) {
+			validator.useVaccineEvaluation(VaccineEvaluationLonestar.class);
+		}
+
 		logger.info("MQE Active Rules (" + rules.size() + ") :");
 		rules.forEach(
 				(r) -> logger.info("* Active Rules : " + r.getClass())

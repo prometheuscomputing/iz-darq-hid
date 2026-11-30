@@ -14,6 +14,7 @@ public class ConfigurationPayload {
 	private String asOf;
 	private boolean activatePatientMatching;
 	private String mismoPatientMatchingConfiguration;
+	private boolean useLonestarForecaster;
 	private Map<String, String> vaxCodeAbstraction;
 	private final Date now = new Date();
 	private List<ComplexDetection> complexDetections = new ArrayList<>();
@@ -115,11 +116,20 @@ public class ConfigurationPayload {
 				Objects.equals(mismoPatientMatchingConfiguration, that.mismoPatientMatchingConfiguration) &&
 				Objects.equals(asOf, that.asOf) &&
 				Objects.equals(vaxCodeAbstraction, that.vaxCodeAbstraction) &&
+				Objects.equals(useLonestarForecaster, that.useLonestarForecaster) &&
 				Objects.equals(complexDetections, that.complexDetections);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(ageGroups, detections, asOf, activatePatientMatching, mismoPatientMatchingConfiguration, vaxCodeAbstraction, complexDetections);
+		return Objects.hash(ageGroups, detections, asOf, activatePatientMatching, mismoPatientMatchingConfiguration, vaxCodeAbstraction, complexDetections, useLonestarForecaster);
 	}
+
+    public boolean getUseLonestarForecaster() {
+        return useLonestarForecaster;
+    }
+
+    public void setUseLonestarForecaster(boolean useLonestarForecaster) {
+        this.useLonestarForecaster = useLonestarForecaster;
+    }
 }
